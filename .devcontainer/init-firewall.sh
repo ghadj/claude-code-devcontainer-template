@@ -67,6 +67,10 @@ done < <(echo "$gh_ranges" | jq -r '(.web + .api + .git)[]' | aggregate -q)
 for domain in \
     "registry.npmjs.org" \
     "api.anthropic.com" \
+    "claude.ai" \
+    "claude.com" \
+    "platform.claude.com" \
+    "downloads.claude.ai" \
     "sentry.io" \
     "statsig.com" \
     "marketplace.visualstudio.com" \
