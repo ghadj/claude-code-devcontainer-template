@@ -41,9 +41,12 @@ RUN SNIPPET="export PROMPT_COMMAND='history -a' && export HISTFILE=/commandhisto
 # Set `DEVCONTAINER` environment variable to help with orientation
 ENV DEVCONTAINER=true
 
-# Create workspace and config directories and set permissions
+# Create workspace and config directories and set permissions.
+# The empty .zshrc keeps zsh from opening the first-run setup wizard in every
+# new terminal, since this image sets SHELL=/bin/zsh without a zsh config.
 RUN mkdir -p /workspace /home/node/.claude && \
-  chown -R node:node /workspace /home/node/.claude
+  touch /home/node/.zshrc && \
+  chown -R node:node /workspace /home/node/.claude /home/node/.zshrc
 
 WORKDIR /workspace
 
