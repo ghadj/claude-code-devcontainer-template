@@ -7,6 +7,14 @@ container, and outbound network access is restricted to an allowlist.
 
 Built on plain `ubuntu:24.04` with no language runtime, so it's a starting point for any project.
 
+## Branches
+
+- **`generic`** (this one, the default) — the template to start projects from. Ubuntu base, no
+  general `sudo`, opt-in package registries, Claude Code from Anthropic's signed apt repo.
+- **[`anthropic`](../../tree/anthropic)** — a near-verbatim mirror of Anthropic's reference dev
+  container, kept as a clean baseline to diff this one against. Useful for seeing what upstream
+  does differently; not meant for project use.
+
 ## Why this setup
 
 By default Claude Code (like any terminal tool) can touch anything your user account can touch:
@@ -136,6 +144,6 @@ after editing.
 
 - Anthropic's dev container docs: https://code.claude.com/docs/en/devcontainer
 - Network access requirements: https://code.claude.com/docs/en/network-config#network-access-requirements
-- Anthropic's own reference container (the `anthropic` branch of this repo tracks it):
+- Anthropic's own reference container, mirrored on the [`anthropic`](../../tree/anthropic) branch:
   https://github.com/anthropics/claude-code/tree/main/.devcontainer
 - Dev Containers spec: https://containers.dev/
