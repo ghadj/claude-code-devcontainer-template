@@ -1,55 +1,52 @@
 {
-  "name": "Claude Code Sandbox",
+  "name": "dev-container",
+
   "build": {
     "dockerfile": "Dockerfile",
     "args": {
-      "TZ": "${localEnv:TZ:America/Los_Angeles}",
-      "CLAUDE_CODE_VERSION": "latest",
-      "GIT_DELTA_VERSION": "0.18.2"
+      "TZ": "${localEnv:TZ:Etc/UTC}"
     }
   },
+
+  // Only needed by the iptables-based firewall in init-firewall.sh. Drop these
+  // (and postStartCommand/waitFor below) if you don't want the egress allowlist.
+  // The container user cannot use these capabilities directly -- it may only run
+  // the one firewall script via sudo.
   "runArgs": [
     "--cap-add=NET_ADMIN",
     "--cap-add=NET_RAW"
   ],
+
+  // Must be non-root: Claude Code refuses --dangerously-skip-permissions as root.
+  "remoteUser": "dev",
+
+  // Named volumes survive container rebuilds. ${devcontainerId} scopes them to
+  // this project, so credentials aren't shared between projects.
+  "mounts": [
+    "source=claude-code-config-${devcontainerId},target=/home/dev/.claude,type=volume",
+    "source=claude-code-bashhistory-${devcontainerId},target=/commandhistory,type=volume"
+  ],
+
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/dev/.claude"
+  },
+
   "customizations": {
     "vscode": {
       "extensions": [
-        "anthropic.claude-code",
-        "dbaeumer.vscode-eslint",
-        "esbenp.prettier-vscode",
-        "eamodio.gitlens"
+        "anthropic.claude-code"
       ],
       "settings": {
-        "editor.formatOnSave": true,
-        "editor.defaultFormatter": "esbenp.prettier-vscode",
-        "editor.codeActionsOnSave": {
-          "source.fixAll.eslint": "explicit"
-        },
-        "terminal.integrated.defaultProfile.linux": "zsh",
-        "terminal.integrated.profiles.linux": {
-          "bash": {
-            "path": "bash",
-            "icon": "terminal-bash"
-          },
-          "zsh": {
-            "path": "zsh"
-          }
-        }
+        "terminal.integrated.defaultProfile.linux": "bash"
       }
     }
   },
-  "remoteUser": "node",
-  "mounts": [
-    "source=claude-code-bashhistory-${devcontainerId},target=/commandhistory,type=volume",
-    "source=claude-code-config-${devcontainerId},target=/home/node/.claude,type=volume"
-  ],
-  "containerEnv": {
-    "NODE_OPTIONS": "--max-old-space-size=4096",
-    "CLAUDE_CONFIG_DIR": "/home/node/.claude"
-  },
+
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=delegated",
   "workspaceFolder": "/workspace",
+
+  // iptables rules don't survive a restart, so the firewall is applied on every
+  // container start rather than baked into the image.
   "postStartCommand": "sudo /usr/local/bin/init-firewall.sh",
   "waitFor": "postStartCommand"
 }
