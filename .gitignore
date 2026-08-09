@@ -1,0 +1,15 @@
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+
+# Dependencies
+node_modules/
+__pycache__/
+.venv/
+
+# Never commit real credentials, even though this project keeps them
+# out of the container by design.
+.env
+*.pem
+*.key
