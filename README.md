@@ -63,6 +63,25 @@ https://code.claude.com/docs/en/devcontainer
    (`claude-code-config-${devcontainerId}`), so you won't need to sign in again after a rebuild —
    only if you delete the volume.
 
+## Using this in an existing project
+
+To adopt the template into a repo that already exists, rather than starting fresh from it:
+
+1. Pull in the `.devcontainer/` files, tracked so you can re-pull upstream fixes later:
+   ```
+   git remote add devcontainer-template <this-repo-url>
+   git fetch devcontainer-template
+   git checkout devcontainer-template/generic -- .devcontainer .claude/README.md
+   ```
+2. Add the project's toolchain in the marked block at the bottom of `Dockerfile` (see
+   [Adding project-specific tools](#adding-project-specific-tools) below).
+3. Uncomment the registries and add any other domains the project needs in
+   `init-firewall.sh`'s `ALLOWED_DOMAINS` (see [Adjusting the firewall](#adjusting-the-firewall)).
+4. If the repo already has a `.devcontainer/` or `.claude/settings.json`, merge by hand rather than
+   overwriting — decide whether the no-sudo/firewalled model here is compatible with what's already
+   configured.
+5. Reopen in Container and sign in to Claude Code as in [Getting started](#getting-started).
+
 ## Security decisions
 
 Three choices in here are deliberate and worth keeping if you adapt this:
