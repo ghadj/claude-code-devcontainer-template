@@ -71,7 +71,7 @@ To adopt the template into a repo that already exists, rather than starting fres
    ```
    git remote add devcontainer-template <this-repo-url>
    git fetch devcontainer-template
-   git checkout devcontainer-template/generic -- .devcontainer .claude/README.md
+   git checkout devcontainer-template/main -- .devcontainer .claude/README.md
    ```
 2. Add the project's toolchain in the marked block at the bottom of `Dockerfile` (see
    [Adding project-specific tools](#adding-project-specific-tools) below).
