@@ -1,5 +1,9 @@
 {
   "permissions": {
-    "disableBypassPermissionsMode": "disable"
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Edit(**/.devcontainer/**)",
+      "Edit(**/.claude/settings.json)"
+    ]
   }
 }

@@ -3,6 +3,10 @@
 !.vscode/extensions.json
 .DS_Store
 
+# Git worktrees Claude Code creates land inside the repo and would otherwise
+# show up as untracked.
+.claude/worktrees/
+
 # Dependencies
 node_modules/
 __pycache__/

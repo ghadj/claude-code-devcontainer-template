@@ -22,9 +22,19 @@
 
   // Named volumes survive container rebuilds. ${devcontainerId} scopes them to
   // this project, so credentials aren't shared between projects.
+  //
+  // The third entry re-mounts .devcontainer/ over itself read-only, so nothing
+  // inside the container can rewrite the firewall allowlist or the Dockerfile
+  // and have it take effect at the next rebuild. Reads still work. Nested mounts
+  // apply after the workspace bind because the target path is longer.
+  // Trade-offs, both intentional -- see "Protecting the container config" in the
+  // README: you edit these files from the host rather than the attached VS Code
+  // window, and git operations that touch .devcontainer/ (checkout, pull, stash)
+  // fail inside the container. Drop the third entry to opt out.
   "mounts": [
     "source=claude-code-config-${devcontainerId},target=/home/dev/.claude,type=volume",
-    "source=claude-code-bashhistory-${devcontainerId},target=/commandhistory,type=volume"
+    "source=claude-code-bashhistory-${devcontainerId},target=/commandhistory,type=volume",
+    "source=${localWorkspaceFolder}/.devcontainer,target=/workspace/.devcontainer,type=bind,readonly"
   ],
 
   "containerEnv": {
