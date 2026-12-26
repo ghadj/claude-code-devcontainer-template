@@ -1,4 +1,10 @@
-# Claude Code dev container template
+# Claude Code Dev Container Template
+
+A reusable template that runs Claude Code inside a Docker dev container, with filesystem isolation and a default-deny network firewall.
+
+**Tool** · 2026 · Shell · Docker · MIT
+
+## Overview
 
 A reusable, project-agnostic template that runs Claude Code **inside** a Docker dev container
 instead of on your host machine. Files still edit on your host (bind-mounted in), but every
@@ -7,15 +13,7 @@ container, and outbound network access is restricted to an allowlist.
 
 Built on plain `ubuntu:24.04` with no language runtime, so it's a starting point for any project.
 
-## Branches
-
-- **`generic`** (this one, the default) — the template to start projects from. Ubuntu base, no
-  general `sudo`, opt-in package registries, Claude Code from Anthropic's signed apt repo.
-- **[`anthropic`](../../tree/anthropic)** — a near-verbatim mirror of Anthropic's reference dev
-  container, kept as a clean baseline to diff this one against. Useful for seeing what upstream
-  does differently; not meant for project use.
-
-## Why this setup
+### Why this setup
 
 By default Claude Code (like any terminal tool) can touch anything your user account can touch:
 your whole filesystem, SSH keys, cloud credentials, browser data. Running it in a dev container
@@ -39,17 +37,6 @@ over an allowlisted domain, and it can rewrite any file in your bind-mounted wor
 `.devcontainer/`. Only point this at repositories you trust, and don't mount host secrets like
 `~/.ssh` or cloud credential files into it. See Anthropic's docs on this trade-off:
 https://code.claude.com/docs/en/devcontainer
-
-## Structure
-
-```
-.devcontainer/
-  devcontainer.json              # container settings, mounts, VS Code config
-  Dockerfile                     # ubuntu:24.04 + firewall tooling + Claude Code
-  init-firewall.sh               # default-deny egress allowlist
-  managed-settings.json.example  # optional org policy (see below)
-  verify.sh                      # asserts the isolation actually holds
-```
 
 ## Getting started
 
@@ -188,8 +175,7 @@ What this costs:
 - **Git operations that touch `.devcontainer/` fail inside the container.** `git checkout`,
   `git pull` and `git stash` error with `unable to unlink old '.devcontainer/…'` if the change
   spans those paths. Git aborts cleanly and leaves `HEAD` where it was. For a project that adopts
-  this template and rarely touches `.devcontainer/`, you'll never hit it; in *this* repo, switching
-  between the `main`, `generic` and `anthropic` branches will.
+  this template and rarely touches `.devcontainer/`, you'll never hit it.
 
 One residual gap worth knowing. Claude can still edit the `.devcontainer/` copy inside a git
 worktree and push that branch — the worktree checkout is writable, and only the deny rules in
@@ -270,10 +256,28 @@ commented example. The image ships only what the firewall and Claude Code need, 
 `.devcontainer/` is read-only inside the container
 ([why](#protecting-the-container-config)), then rebuild.
 
-## Reference
+## Repository structure
 
-- Anthropic's dev container docs: https://code.claude.com/docs/en/devcontainer
-- Network access requirements: https://code.claude.com/docs/en/network-config#network-access-requirements
-- Anthropic's own reference container, mirrored on the [`anthropic`](../../tree/anthropic) branch:
-  https://github.com/anthropics/claude-code/tree/main/.devcontainer
-- Dev Containers spec: https://containers.dev/
+```
+.devcontainer/
+  devcontainer.json              # container settings, mounts, VS Code config
+  Dockerfile                     # ubuntu:24.04 + firewall tooling + Claude Code
+  init-firewall.sh               # default-deny egress allowlist
+  managed-settings.json.example  # optional org policy (see Enforcing policy for a team)
+  verify.sh                      # asserts the isolation actually holds
+```
+
+## Context
+
+Developed in 2026 as a personal project.
+
+## References
+
+1. Anthropic. [Development containers](https://code.claude.com/docs/en/devcontainer), Claude Code documentation.
+2. Anthropic. [Enterprise network configuration: network access requirements](https://code.claude.com/docs/en/network-config#network-access-requirements), Claude Code documentation.
+3. Anthropic. [Reference dev container](https://github.com/anthropics/claude-code/tree/main/.devcontainer), anthropics/claude-code.
+4. [Development Containers specification](https://containers.dev/).
+
+## License
+
+[MIT](LICENSE) © 2026 Georgios Hadjiantonis
