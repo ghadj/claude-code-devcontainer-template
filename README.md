@@ -273,10 +273,10 @@ Developed in 2026 as a personal project.
 
 ## References
 
-1. Anthropic. [Development containers](https://code.claude.com/docs/en/devcontainer), Claude Code documentation.
-2. Anthropic. [Enterprise network configuration: network access requirements](https://code.claude.com/docs/en/network-config#network-access-requirements), Claude Code documentation.
-3. Anthropic. [Reference dev container](https://github.com/anthropics/claude-code/tree/main/.devcontainer), anthropics/claude-code.
-4. [Development Containers specification](https://containers.dev/).
+1. Anthropic. Development containers. *Claude Code documentation*. [code.claude.com/docs/en/devcontainer](https://code.claude.com/docs/en/devcontainer)
+2. Anthropic. Enterprise network configuration: network access requirements. *Claude Code documentation*. [code.claude.com/docs/en/network-config](https://code.claude.com/docs/en/network-config#network-access-requirements)
+3. Anthropic. Reference dev container. *anthropics/claude-code*, GitHub. [github.com/anthropics/claude-code](https://github.com/anthropics/claude-code/tree/main/.devcontainer)
+4. Development Containers. Development Container Specification. *containers.dev*. [containers.dev/implementors/spec](https://containers.dev/implementors/spec/)
 
 ## License
 
